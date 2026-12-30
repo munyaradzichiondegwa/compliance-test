@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { SealMark } from '../../components/layout/AppLayout';
 import { ApiError } from '../../api/client';
@@ -21,6 +21,7 @@ const DEMO_ACCOUNTS = [
   { role: 'Auditor', email: 'auditor@zacc.gov.zw' },
   { role: 'Investigations Officer', email: 'investigations@zacc.gov.zw' },
 ];
+const SHOW_DEMO = import.meta.env.DEV || import.meta.env.VITE_DEMO_LOGIN === 'true';
 const DEMO_PASSWORD = 'ZaccDemo#2026';
 
 type Stage = 'credentials' | 'mfa-setup' | 'mfa-challenge';
@@ -92,7 +93,7 @@ export default function Login() {
     <div className="min-h-screen bg-charcoal flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="flex items-center justify-center gap-2.5 mb-8">
-          <SealMark size={34} />
+          <SealMark size={72} />
           <div className="text-parchment leading-tight">
             <div className="font-display font-semibold">ZACC Compliance Portal</div>
             <div className="text-[10px] uppercase tracking-wider text-gold-light">Secure Staff & Institution Sign-In</div>
@@ -119,7 +120,7 @@ export default function Login() {
                 </button>
               </form>
 
-              <div className="mt-5 pt-5 border-t border-line">
+              {SHOW_DEMO && <div className="mt-5 pt-5 border-t border-line">
                 <button onClick={() => setShowDemoList((s) => !s)} className="text-xs text-gold-dark hover:underline">
                   {showDemoList ? 'Hide demo accounts' : 'Use a demo account →'}
                 </button>
@@ -141,7 +142,7 @@ export default function Login() {
                     <div className="text-[11px] text-slate-light mt-1">Shared demo password: <span className="font-mono">{DEMO_PASSWORD}</span></div>
                   </div>
                 )}
-              </div>
+              </div>}
             </>
           )}
 
@@ -221,8 +222,8 @@ export default function Login() {
             </>
           )}
         </div>
-        <div className="text-center mt-5">
-          <Link to="/" className="text-parchment/60 hover:text-parchment text-xs">← Back to public site</Link>
+        <div className="flex items-center justify-center gap-3 mt-5 text-parchment/60 text-xs">
+          <span>Authorised users only. Activity is logged.</span>
         </div>
       </div>
     </div>

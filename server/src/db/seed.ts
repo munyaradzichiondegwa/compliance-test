@@ -155,6 +155,8 @@ const institutionDefs: Omit<SeedInstitution, 'id'>[] = [
   { name: 'Matabeleland North Energy Holdings (Demo)', type: 'State-Owned Enterprise', sector: 'Energy', ownership: 'Parastatal', province: 'Matabeleland North', district: 'Hwange', riskLevel: 'High' },
   { name: 'Matabeleland South Rural District Council (Demo)', type: 'Local Authority', sector: 'Local Government', ownership: 'Public', province: 'Matabeleland South', district: 'Gwanda', riskLevel: 'Medium' },
   { name: 'Bulawayo Metropolitan Transport Trust (Demo)', type: 'State-Owned Enterprise', sector: 'Transport', ownership: 'Parastatal', province: 'Bulawayo', district: 'Bulawayo Central', riskLevel: 'Medium' },
+  { name: 'Example High School (Demo)', type: 'School', sector: 'Education', ownership: 'Public', province: 'Masvingo', district: 'Masvingo Central', riskLevel: 'Medium' },
+  { name: 'Example Primary School (Demo)', type: 'School', sector: 'Education', ownership: 'Public', province: 'Masvingo', district: 'Masvingo Central', riskLevel: 'Medium' },
   { name: 'Ilanga Private Security Services (Demo)', type: 'Private Entity', sector: 'Security', ownership: 'Private', province: 'Bulawayo', district: 'Bulawayo North', riskLevel: 'Low' },
 ];
 

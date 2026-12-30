@@ -4,6 +4,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api/client';
 import { PageHeader, KpiCard, LoadingSpinner, Card, StatusBadge } from '../../components/common/UI';
+import HeatMap from '../../components/common/HeatMap';
 import ComplianceRing from '../../components/common/ComplianceRing';
 
 export default function Dashboard() {
@@ -61,6 +62,8 @@ export default function Dashboard() {
   return (
     <div>
       <PageHeader eyebrow={new Date().toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} title={`Welcome back, ${user?.name.split(' ')[0]}`} description={overview.scope === 'province' ? 'Showing your province only.' : overview.scope === 'institution' ? 'Showing your institution only.' : undefined} />
+
+      <HeatMap />
 
       {awaiting.length > 0 && (
         <section aria-label="Awaiting your decision" className="card p-5 mb-6 border-l-4 border-l-status-amber">

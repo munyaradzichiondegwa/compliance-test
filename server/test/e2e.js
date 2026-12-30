@@ -60,7 +60,7 @@ async function loginAs(email, password = 'ZaccDemo#2026') {
 
   console.log('=== 3. Institutional Registry ===');
   const instList = await api('GET', '/institutions?limit=100', null, admin.accessToken);
-  check('institutions list returns 24 seeded institutions', instList.data.total === 24, instList.data.total);
+  check('institutions list returns 26 seeded institutions', instList.data.total === 26, instList.data.total);
   const inst = instList.data.results[0];
   const instSummary = await api('GET', `/institutions/${inst.id}/summary`, null, admin.accessToken);
   check('institution summary works', instSummary.status === 200 && instSummary.data.institution.id === inst.id);
@@ -196,7 +196,7 @@ async function loginAs(email, password = 'ZaccDemo#2026') {
 
   console.log('=== 14. Audit Dashboard (AUD-01..06) ===');
   const overview = await api('GET', '/dashboard/overview', null, admin.accessToken);
-  check('dashboard overview works', overview.status === 200 && overview.data.activeInstitutions === 24, overview.data);
+  check('dashboard overview works', overview.status === 200 && overview.data.activeInstitutions === 26, overview.data);
   const aud01 = await api('GET', '/dashboard/aud-01-overdue-recommendations', null, admin.accessToken);
   check('AUD-01 overdue recommendations buckets', aud01.status === 200 && typeof aud01.data.buckets === 'object', aud01.data.buckets);
   const aud02 = await api('GET', '/dashboard/aud-02-high-risk-institutions', null, admin.accessToken);

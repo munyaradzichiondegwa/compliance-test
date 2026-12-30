@@ -137,12 +137,5 @@ export default function AppLayout() {
 }
 
 export function SealMark({ size = 32 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className="shrink-0">
-      <circle cx="32" cy="32" r="30" fill="#161512" />
-      <circle cx="32" cy="32" r="30" fill="none" stroke="#D9A62E" strokeWidth="2" />
-      <path d="M32 14 L44 19 V31 C44 40 38.5 46.5 32 50 C25.5 46.5 20 40 20 31 V19 Z" fill="#F7F4EC" />
-      <path d="M25.5 32.5 L30 37 L39 27" fill="none" stroke="#161512" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <img src="/zacc_logo.png" width={size} height={size} alt="ZACC logo" className="shrink-0 object-contain" />;
 }

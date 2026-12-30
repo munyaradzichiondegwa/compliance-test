@@ -7,8 +7,6 @@ import AppLayout from './components/layout/AppLayout';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import RoleGate from './routes/RoleGate';
 
-import Landing from './pages/public/Landing';
-import PublicDashboard from './pages/public/PublicDashboard';
 import WhistleblowerReport from './pages/public/WhistleblowerReport';
 import WhistleblowerTrack from './pages/public/WhistleblowerTrack';
 import Login from './pages/auth/Login';
@@ -64,8 +62,7 @@ export default function App() {
           <NotificationProvider>
             <Routes>
             {/* Public */}
-            <Route path="/" element={<Landing />} />
-            <Route path="/public-dashboard" element={<PublicDashboard />} />
+            <Route path="/" element={<Login />} />
             <Route path="/whistleblower/report" element={<WhistleblowerReport />} />
             <Route path="/whistleblower/track" element={<WhistleblowerTrack />} />
             <Route path="/login" element={<Login />} />
