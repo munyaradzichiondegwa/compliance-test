@@ -131,7 +131,7 @@ function NewInstitutionModal({ open, onClose, onCreated }: { open: boolean; onCl
           <div>
             <label className="label">Type</label>
             <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-              {['Ministry', 'Local Authority', 'State-Owned Enterprise', 'Private Entity', 'Parastatal'].map((t) => <option key={t}>{t}</option>)}
+              {['Ministry', 'Local Authority', 'State-Owned Enterprise', 'Private Entity', 'Parastatal', 'School'].map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
           <div>

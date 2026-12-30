@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
 CREATE TABLE IF NOT EXISTS institutions (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
-  type TEXT NOT NULL CHECK (type IN ('Ministry','Local Authority','State-Owned Enterprise','Private Entity','Parastatal')),
+  type TEXT NOT NULL CHECK (type IN ('Ministry','Local Authority','State-Owned Enterprise','Private Entity','Parastatal','School')),
   sector TEXT NOT NULL,
   ownership TEXT NOT NULL CHECK (ownership IN ('Public','Private','Parastatal')),
   province TEXT NOT NULL,

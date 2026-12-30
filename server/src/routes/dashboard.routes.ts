@@ -50,6 +50,22 @@ router.get(
   })
 );
 
+// Compliance heat map: latest closed score per institution, scoped like /overview.
+router.get(
+  '/heatmap',
+  asyncHandler(async (req, res) => {
+    const u = req.user!;
+    const inst = isInstitutionRole(u.role) ? u.institutionId || 'none' : null;
+    const prov = u.role === 'PROVINCIAL_HEAD' ? (db.prepare(`SELECT province FROM users WHERE id = ?`).get(u.sub) as any)?.province || 'none' : null;
+    res.json(db.prepare(`
+      SELECT i.id, i.name, i.type, i.province,
+        (SELECT a.composite_score FROM assessments a WHERE a.institution_id = i.id AND a.status = 'Closed' AND a.composite_score IS NOT NULL
+         ORDER BY COALESCE(a.closed_at, a.created_at) DESC LIMIT 1) AS score
+      FROM institutions i WHERE i.status = 'Active' AND (? IS NULL OR i.id = ?) AND (? IS NULL OR i.province = ?)
+      ORDER BY i.name`).all(inst, inst, prov, prov));
+  })
+);
+
 // Everything below is analytics for ZACC staff only.
 router.use(staffOnly);
 
